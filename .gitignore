@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.venv/
+venv/
+
+# Runtime data, weights, and outputs
+/captions/
+/dataset/
+/logs/
+/model/
+/outputs/
+**/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.log
+*.pid
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
