@@ -50,7 +50,7 @@ EMDiT consists of three stages:
 
 ## Main Results
 
-### Image Reconstruction and MEG Generalization
+### Image Reconstruction
 
 <p align="center">
   <a href="assets/table_reconstruction.png">
@@ -88,7 +88,7 @@ The joint model (`B,I,T`) improves semantic captioning metrics over the text-onl
   <img src="assets/supp_recon_sub-08.jpg" alt="Additional qualitative reconstruction results for sub-08" width="94%">
 </p>
 
-<p align="center"><b>Additional image reconstruction cases for sub-08.</b> Best, median, and worst EEG image reconstruction results.</p>
+<p align="center"><b>Additional image reconstruction cases for sub-08.</b> Best, median, and worst image reconstruction results.</p>
 
 ### Sub-08 EEG Captioning
 
@@ -320,6 +320,6 @@ python -m unittest discover -s stage3_captioning/tests -v
 
 ## Acknowledgements
 
-We thank the authors and maintainers of the public datasets, pretrained models, and open-source projects that made this work possible. In particular, we acknowledge the THINGS-EEG and THINGS-MEG teams for releasing their datasets and experimental resources, and the authors of ATM for providing the EEG encoder foundation on which Stage I is built. We also acknowledge the developers of [CLIP](https://github.com/openai/CLIP) / [OpenCLIP](https://github.com/mlfoundations/open_clip), [DiT](https://github.com/facebookresearch/DiT), [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo), [IP-Adapter](https://github.com/tencent-ailab/IP-Adapter), and [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct), as well as the authors of UMBRAE for the caption evaluation protocol used in our experiments.
+We thank the authors and maintainers of the public datasets, pretrained models, and open-source projects that made this work possible, especially the THINGS-EEG and THINGS-MEG teams for releasing their datasets and experimental resources. We also gratefully acknowledge the developers of the open-source models and tools used in this work.
 
 This repository is an independent research implementation prepared by the EMDiT authors. Any errors or omissions are our own.
