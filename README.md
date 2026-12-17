@@ -17,7 +17,7 @@
 [![Tasks](https://img.shields.io/badge/Tasks-EEG%20Reconstruction%20%7C%20EEG%20Captioning-0F766E)](#overview)
 [![Code](https://img.shields.io/badge/Official-Implementation-17263A)](https://github.com/L-23-git/EMDiT)
 
-[Overview](#overview) · [Method](#method) · [Main Results](#main-results) · [Qualitative Results](#appendix-qualitative-results) · [Installation](#installation) · [Step-by-step Commands](#step-by-step-reproduction-commands) · [Citation](#citation)
+[Overview](#overview) · [Method](#method) · [Main Results](#main-results) · [More Qualitative Results](#more-qualitative-results) · [Installation](#installation) · [Reproduction Steps](#reproduction-steps) · [Citation](#citation)
 
 </div>
 
