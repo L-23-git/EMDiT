@@ -57,7 +57,7 @@ EMDiT consists of three stages:
   </a>
 </p>
 
-<p align="center"><b>EEG Image Reconstruction on Things-EEG and Things-MEG.</b> Results on Things-EEG (subject <code>sub-08</code>) and Things-MEG (four-subject average). Bold marks the best result and underlined values mark the second-best result.</p>
+<p align="center"><b>EEG Image Reconstruction on Things-EEG and Things-MEG.</b> Results on Things-EEG (subject <code>sub-08</code>) and Things-MEG (four-subject average).</p>
 
 EMDiT jointly modeling EEG, image, and text (`B,I,T`) improves high-level reconstruction over the image-only control (`B,I`) on both datasets. On THINGS-EEG, it obtains the strongest overall performance on Inception, CLIP, EffNet-B, and SwAV while remaining competitive on pixel-level metrics.
 
@@ -75,7 +75,7 @@ EMDiT jointly modeling EEG, image, and text (`B,I,T`) improves high-level recons
   </a>
 </p>
 
-<p align="center"><b>EEG captioning results on THINGS-EEG.</b> Results on subject <code>sub-08</code>. Non-EEG references are shown for context and are not included in the best/second-best marking.</p>
+<p align="center"><b>EEG captioning results on THINGS-EEG.</b> Results on subject <code>sub-08</code>.</p>
 
 The joint model (`B,I,T`) improves semantic captioning metrics over the text-only control (`B,T`), including BLEU-3, BLEU-4, METEOR, ROUGE, CIDEr, SPICE, CLIP-S, and RefCLIP-S. The image stream provides additional visual grounding for EEG-generated descriptions.
 
