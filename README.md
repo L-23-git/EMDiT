@@ -49,15 +49,15 @@ EMDiT consists of three stages:
 
 ## Main Results
 
-### Image Reconstruction
+### EEG Image Reconstruction
 
 <p align="center">
   <a href="assets/table_reconstruction.png">
-    <img src="assets/table_reconstruction.png" alt="Image reconstruction results on Things-EEG and Things-MEG" width="98%">
+    <img src="assets/table_reconstruction.png" alt="EEG image reconstruction results on Things-EEG and Things-MEG" width="98%">
   </a>
 </p>
 
-<p align="center"><b>Image Reconstruction on Things-EEG and Things-MEG.</b> Results on Things-EEG (subject <code>sub-08</code>) and Things-MEG (four-subject average). Bold marks the best result and underlined values mark the second-best result.</p>
+<p align="center"><b>EEG Image Reconstruction on Things-EEG and Things-MEG.</b> Results on Things-EEG (subject <code>sub-08</code>) and Things-MEG (four-subject average). Bold marks the best result and underlined values mark the second-best result.</p>
 
 EMDiT jointly modeling EEG, image, and text (`B,I,T`) improves high-level reconstruction over the image-only control (`B,I`) on both datasets. On THINGS-EEG, it obtains the strongest overall performance on Inception, CLIP, EffNet-B, and SwAV while remaining competitive on pixel-level metrics.
 
@@ -81,13 +81,13 @@ The joint model (`B,I,T`) improves semantic captioning metrics over the text-onl
 
 ## More Qualitative Results
 
-### Sub-08 Image Reconstruction
+### Sub-08 EEG Image Reconstruction
 
 <p align="center">
   <img src="assets/supp_recon_sub-08.jpg" alt="Additional qualitative reconstruction results for sub-08" width="94%">
 </p>
 
-<p align="center"><b>Additional image reconstruction cases for sub-08.</b> Best, median, and worst image reconstruction results.</p>
+<p align="center"><b>Additional EEG image reconstruction cases for sub-08.</b> Best, median, and worst EEG image reconstruction results.</p>
 
 ### Sub-08 EEG Captioning
 
@@ -234,7 +234,7 @@ SUBJECT_ID=<subject_index> SUBJECT_TAG=<subject_name> bash scripts/stage2_refere
 
 ### Stage III · Multimodal Output Decoding
 
-#### Image Reconstruction
+#### EEG Image Reconstruction
 
 ```bash
 conda activate mm_dit
