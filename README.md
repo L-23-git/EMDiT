@@ -27,12 +27,11 @@
 
 EMDiT is a unified conditional-generation framework for **EEG image reconstruction** and **EEG captioning**. It learns an image-text-aligned EEG representation and then models the aligned EEG, image, and text features as separate token streams in a multi-stream multimodal diffusion transformer (MM-DiT). Cross-modal attention and mask-conditioned diffusion enable one backbone to support both decoding tasks as well as bidirectional feature-level mappings.
 
-**Core properties**
+**Contributions**
 
-- **Joint image-text alignment:** a learnable image-side projection and subject-specific ATM EEG encoders map visual, textual, and neural signals into a shared representation space.
-- **Unified mask-conditioned generation:** EEG, image, and text form modality-specific token streams coupled by cross-modal attention.
-- **Complementary supervision:** text supervision improves high-level reconstruction, while visual features enrich EEG captions with fine-grained grounding.
-- **Complete pipeline:** three training stages, multimodal output decoders, image reconstruction evaluation, and EEG captioning evaluation are included in this repository.
+- **Joint image-text space in MM-DiT:** we construct a joint image-text space within a multi-stream MM-DiT, where EEG, image, and text streams interact through modality-specific tokens and cross-modal attention.
+- **Unified mask-conditioned generation:** a single backbone supports both EEG image reconstruction and EEG captioning, as well as bidirectional EEG-image, EEG-text, and image-text mappings, without task-specific branches.
+- **Empirical insight:** controlled ablations show that MM-DiT's joint image-text space improves high-level reconstruction and captioning relative to image-only and text-only variants, respectively.
 
 ## Method
 
