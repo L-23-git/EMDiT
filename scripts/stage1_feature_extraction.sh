@@ -11,7 +11,7 @@ export IMG_TRAIN="${IMG_TRAIN:-${ROOT}/dataset/images_set/training_images}"
 export IMG_TEST="${IMG_TEST:-${ROOT}/dataset/images_set/test_images}"
 export FEATURES_DIR="${FEATURES_DIR:-${ROOT}/dataset/emb/emb_image}"
 export TEXT_PATH="${TEXT_PATH:-${ROOT}/captions/qwen/qwen_caption_text_features_object_train.pt}"
-export ENCODER_ROOT="${ENCODER_ROOT:-${ROOT}/outputs/EMDiT/models/encoder}"
+export ENCODER_ROOT="${ENCODER_ROOT:-${MODEL_SAVE_DIR:-${ROOT}/outputs/EMDiT/models}/encoder}"
 export OUT_ROOT="${OUT_ROOT:-${ROOT}/dataset/emb/EMDiT}"
 export DEVICE_NAME="${DEVICE_NAME:-${DEVICE:-cuda:0}}"
 

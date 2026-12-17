@@ -6,10 +6,11 @@ ROOT="${EMDIT_ROOT:-$(cd -- "${SCRIPT_DIR}/.." && pwd)}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 DEVICE="${DEVICE:-cuda:0}"
 PREDICTION_DIR="${PREDICTION_DIR:-${ROOT}/outputs/captioning}"
-CHECKPOINT="${CHECKPOINT:-${ROOT}/outputs/text_decoder/best.pt}"
-GENERATED_EMBEDDINGS="${GENERATED_EMBEDDINGS:-${ROOT}/outputs/13_32/embedding_200/eeg_to_text_text.pt}"
+CHECKPOINT="${CHECKPOINT:-${ADAPTER_OUTPUT_DIR:-${ROOT}/outputs/text_decoder}/best.pt}"
+GENERATED_EMBEDDINGS="${GENERATED_EMBEDDINGS:-${EMBED_DIR:-${ROOT}/outputs/13_32/embedding_200}/eeg_to_text_text.pt}"
 CAPTIONS="${CAPTIONS:-${ROOT}/captions/qwen/test_images_qwen_object_captions.jsonl}"
 IMAGE_ROOT="${IMAGE_ROOT:-${ROOT}/dataset/images_set/test_images}"
+QWEN_MODEL="${QWEN_MODEL:-${ROOT}/model/Qwen2.5-VL-7B-Instruct}"
 PREDICTIONS="${PREDICTIONS:-${PREDICTION_DIR}/predictions.jsonl}"
 METRICS_OUTPUT="${METRICS_OUTPUT:-${PREDICTION_DIR}/caption_metrics_umbrae10.json}"
 
@@ -26,7 +27,7 @@ cd "${ROOT}/stage3_captioning"
   --split-level test \
   --trials-per-image 1 \
   --trial-aggregate mean \
-  --model "${ROOT}/model/Qwen2.5-VL-7B-Instruct" \
+  --model "${QWEN_MODEL}" \
   --model-type qwen2_5_vl \
   --local-files-only \
   --device "${DEVICE}" \

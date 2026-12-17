@@ -5,13 +5,17 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="${EMDIT_ROOT:-$(cd -- "${SCRIPT_DIR}/.." && pwd)}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 SUBJECT_TAG="${SUBJECT_TAG:-sub-08}"
+RUN_DIR="${RUN_DIR:-${ROOT}/stage3_reconstruction/initial_latent_prediction/runs/sdxl_turbo_${SUBJECT_TAG}}"
+LATENT_OUTPUT_DIR="${LATENT_OUTPUT_DIR:-${RUN_DIR}/predictions_test}"
+PREDICTED_EMBEDDING="${PREDICTED_EMBEDDING:-${EMBED_DIR:-${ROOT}/outputs/13_32/embedding_200}/eeg_to_image_image.pt}"
+INITIAL_LATENTS="${INITIAL_LATENTS:-${LATENT_OUTPUT_DIR}/predicted_sdxl_turbo_latents.npy}"
 
 env \
   PYTHON_BIN="${PYTHON_BIN}" \
   PYTHONUNBUFFERED=1 \
   RECONSTRUCTION_MODE="${RECONSTRUCTION_MODE:-initial_latent_ip_adapter}" \
-  PREDICTED_EMBEDDING="${PREDICTED_EMBEDDING:-${ROOT}/outputs/13_32/embedding_200/eeg_to_image_image.pt}" \
-  INITIAL_LATENTS="${INITIAL_LATENTS:-${ROOT}/stage3_reconstruction/initial_latent_prediction/runs/sdxl_turbo_${SUBJECT_TAG}/predictions_test/predicted_sdxl_turbo_latents.npy}" \
+  PREDICTED_EMBEDDING="${PREDICTED_EMBEDDING}" \
+  INITIAL_LATENTS="${INITIAL_LATENTS}" \
   INITIAL_LATENTS_ARE_SCALED="${INITIAL_LATENTS_ARE_SCALED:-1}" \
   INITIAL_STRENGTH="${INITIAL_STRENGTH:-0.8}" \
   TEST_IMAGES="${TEST_IMAGES:-${ROOT}/dataset/images_set/test_images}" \

@@ -13,7 +13,7 @@ SUBJECT_TAG="${SUBJECT_TAG:-sub-08}"
 DEVICE="${DEVICE:-cuda:0}"
 TASKS="${TASKS:-eeg_to_image eeg_to_text}"
 
-PRIOR="${PRIOR:-${ROOT}/outputs/${RUN_NAME}/best.pt}"
+PRIOR="${PRIOR:-${OUTPUT:-${ROOT}/outputs/${RUN_NAME}/best.pt}}"
 TEST_EEG="${TEST_EEG:-${ROOT}/dataset/emb/EMDiT/${SUBJECT_TAG}/eeg_features_${SUBJECT_TAG}_test.pt}"
 CLIP_EMB="${CLIP_EMB:-${ROOT}/dataset/emb/emb_image/ViT-H-14_features_test.pt}"
 TEXT_EMB="${TEXT_EMB:-${ROOT}/captions/qwen/qwen_caption_text_features_object_test.pt}"

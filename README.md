@@ -184,93 +184,79 @@ EMDiT/
 
 ## Reproduction Steps
 
-Run all commands from the repository root. Paths can be overridden with the corresponding environment variables.
+Run the commands from the repository root. Input and output locations are controlled by environment variables; replace the `<...>` placeholders with your own paths.
+
+```bash
+export EMDIT_ROOT="$(pwd)"
+export CUDA_VISIBLE_DEVICES=0
+```
 
 ### Stage I · Image-Text-Aligned EEG Representations
 
-#### Step 1 · Train the image-side projection and subject-specific ATM-S encoders
-
 ```bash
 conda activate mm_dit
-export EMDIT_ROOT="$(pwd)"
 export PYTHON_BIN="$(which python)"
-export CUDA_VISIBLE_DEVICES=0
+
+export MODEL_SAVE_DIR="<stage1_model_dir>"
+export OUTPUT_DIR="<stage1_result_dir>"
+export LOG_DIR="<stage1_log_dir>"
+export OUT_ROOT="<stage1_feature_dir>"
 
 bash scripts/stage1_atm-s.sh
-```
-
-Outputs are saved under `outputs/EMDiT/models/encoder/sub-XX/`.
-
-#### Step 2 · Extract train and test EEG features
-
-```bash
 bash scripts/stage1_feature_extraction.sh
 ```
 
-Outputs are saved under `dataset/emb/EMDiT/sub-XX/` as `eeg_features_sub-XX_train.pt` and `eeg_features_sub-XX_test.pt`.
+- Encoder checkpoints and image-side projection: `$MODEL_SAVE_DIR/encoder/<subject>/<run>/`
+- Training logs and results: `$LOG_DIR/` and `$OUTPUT_DIR/`
+- Extracted EEG features: `$OUT_ROOT/<subject>/eeg_features_<subject>_{train,test}.pt`
 
 ### Stage II · Mask-Conditioned Multimodal Diffusion
 
-#### Step 3 · Train the multi-stream MM-DiT
-
 ```bash
+conda activate mm_dit
+export PYTHON_BIN="$(which python)"
+
+export EEG_ROOT="<stage1_feature_dir>"
+export OUTPUT="<stage2_checkpoint_path>"
+export EMBED_DIR="<stage2_embedding_dir>"
+
 bash scripts/stage2_mm_dit_training.sh
-```
-
-The best checkpoint is saved to `outputs/13_32/best.pt`.
-
-#### Step 4 · Generate image and text embeddings
-
-```bash
 bash scripts/stage2_reference.sh
 ```
 
-By default, this runs both `eeg_to_image` and `eeg_to_text` for `sub-08` and writes:
+- Trained MM-DiT checkpoint: `$OUTPUT`
+- Generated embeddings: `$EMBED_DIR/eeg_to_image_image.pt` and `$EMBED_DIR/eeg_to_text_text.pt`
 
-```text
-outputs/13_32/embedding_200/eeg_to_image_image.pt
-outputs/13_32/embedding_200/eeg_to_text_text.pt
-```
-
-For another subject:
+For another subject, override the subject identifiers:
 
 ```bash
-SUBJECT_ID=0 SUBJECT_TAG=sub-01 bash scripts/stage2_reference.sh
+SUBJECT_ID=<subject_index> SUBJECT_TAG=<subject_name> bash scripts/stage2_reference.sh
 ```
 
 ### Stage III · Multimodal Output Decoding
 
-#### Step 5 · Train the initial-latent predictor
+#### Image Reconstruction
 
 ```bash
+conda activate mm_dit
+export PYTHON_BIN="$(which python)"
+
+export EMBED_DIR="<stage2_embedding_dir>"
+export PREDICTED_EMBEDDING="$EMBED_DIR/eeg_to_image_image.pt"
+export RUN_DIR="<latent_run_dir>"
+export LATENT_OUTPUT_DIR="<latent_prediction_dir>"
+export OUTPUT_DIR="<reconstruction_image_dir>"
+export METRIC_DIR="<reconstruction_metric_dir>"
+
 bash scripts/stage3_initial_latent_training.sh
-```
-
-The Ridge model and EEG normalization statistics are saved under:
-
-```text
-stage3_reconstruction/initial_latent_prediction/runs/sdxl_turbo_sub-08/model/
-```
-
-#### Step 6 · Predict initial latents
-
-```bash
 bash scripts/stage3_initial_latent_reference.sh
-```
-
-The predicted latent file is saved to:
-
-```text
-stage3_reconstruction/initial_latent_prediction/runs/sdxl_turbo_sub-08/predictions_test/predicted_sdxl_turbo_latents.npy
-```
-
-#### Step 7 · Generate and evaluate reconstructed images
-
-```bash
 bash scripts/stage3_reconstruction.sh
 ```
 
-This uses the latent predictor, SDXL-Turbo, and IP-Adapter, then evaluates PixCorr, SSIM, AlexNet(2), AlexNet(5), Inception, CLIP, EfficientNet-B, and SwAV.
+- Initial-latent model and normalization statistics: `$RUN_DIR/model/`
+- Predicted latents: `$LATENT_OUTPUT_DIR/predicted_sdxl_turbo_latents.npy`
+- Generated images: `$OUTPUT_DIR/`
+- Reconstruction metrics: `$METRIC_DIR/`
 
 To run without the predicted initial latent:
 
@@ -278,26 +264,34 @@ To run without the predicted initial latent:
 RECONSTRUCTION_MODE=ip_adapter bash scripts/stage3_reconstruction.sh
 ```
 
-#### Step 8 · Train the captioning soft-prefix adapter
+#### EEG Captioning
 
 ```bash
 conda activate mm_dit_textdecoder
-export EMDIT_ROOT="$(pwd)"
 export PYTHON_BIN="$(which python)"
-export CUDA_VISIBLE_DEVICES=0
+
+export CAPTIONS="<training_caption_jsonl>"
+export TEXT_EMBEDDINGS="<training_text_feature_file>"
+export QWEN_MODEL="<qwen_model_dir>"
+export ADAPTER_OUTPUT_DIR="<adapter_checkpoint_dir>"
 
 bash scripts/stage3_adapter_training.sh
-```
 
-The best adapter checkpoint is saved to `outputs/text_decoder/best.pt`.
+export EMBED_DIR="<stage2_embedding_dir>"
+export GENERATED_EMBEDDINGS="$EMBED_DIR/eeg_to_text_text.pt"
+export CAPTIONS="<test_caption_jsonl>"
+export IMAGE_ROOT="<test_image_dir>"
+export PREDICTION_DIR="<captioning_output_dir>"
+export PREDICTIONS="$PREDICTION_DIR/predictions.jsonl"
+export METRICS_OUTPUT="$PREDICTION_DIR/caption_metrics_umbrae10.json"
 
-#### Step 9 · Decode and evaluate EEG captions
-
-```bash
 bash scripts/stage3_captioning.sh
 ```
 
-Predictions are written to `outputs/captioning/predictions.jsonl`, and the ten captioning metrics are written to `outputs/captioning/caption_metrics_umbrae10.json`. METEOR and SPICE require a Java runtime.
+- Soft-prefix adapter checkpoint: `$ADAPTER_OUTPUT_DIR/best.pt`
+- Predicted captions: `$PREDICTIONS`
+- Captioning metrics: `$METRICS_OUTPUT`
+- METEOR and SPICE require a Java runtime
 
 To verify the captioning utilities:
 

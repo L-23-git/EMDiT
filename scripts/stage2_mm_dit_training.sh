@@ -15,10 +15,10 @@ TEXT_FEATURE_KEY="${TEXT_FEATURE_KEY:-object}"
 DEVICE="${DEVICE:-cuda:0}"
 
 RUN_NAME="${RUN_NAME:-13_32}"
-OUTPUT_ROOT="${OUTPUT_ROOT:-${DATA_ROOT}/outputs/${RUN_NAME}}"
-OUTPUT="${OUTPUT:-${OUTPUT_ROOT}/best.pt}"
+OUTPUT="${OUTPUT:-${DATA_ROOT}/outputs/${RUN_NAME}/best.pt}"
+OUTPUT_ROOT="${OUTPUT_ROOT:-$(dirname "${OUTPUT}")}"
 
-mkdir -p "${OUTPUT_ROOT}"
+mkdir -p "${OUTPUT_ROOT}" "$(dirname "${OUTPUT}")"
 
 PYTHONUNBUFFERED=1 \
 PYTHONPATH="${ROOT}${PYTHONPATH:+:${PYTHONPATH}}" \
