@@ -54,11 +54,11 @@ EMDiT consists of three stages:
 
 <p align="center">
   <a href="assets/table_reconstruction.png">
-    <img src="assets/table_reconstruction.png" alt="EEG image reconstruction and MEG generalization results" width="98%">
+    <img src="assets/table_reconstruction.png" alt="Image reconstruction results on Things-EEG and Things-MEG" width="98%">
   </a>
 </p>
 
-<p align="center"><b>EEG image reconstruction and MEG generalization results.</b> Image reconstruction on THINGS-EEG (subject <code>sub-08</code>) and THINGS-MEG (four-subject average). Bold marks the best result and underlined values mark the second-best result.</p>
+<p align="center"><b>Image Reconstruction on Things-EEG and Things-MEG.</b> Results on Things-EEG (subject <code>sub-08</code>) and Things-MEG (four-subject average). Bold marks the best result and underlined values mark the second-best result.</p>
 
 EMDiT jointly modeling EEG, image, and text (`B,I,T`) improves high-level reconstruction over the image-only control (`B,I`) on both datasets. On THINGS-EEG, it obtains the strongest overall performance on Inception, CLIP, EffNet-B, and SwAV while remaining competitive on pixel-level metrics.
 
@@ -80,7 +80,7 @@ EMDiT jointly modeling EEG, image, and text (`B,I,T`) improves high-level recons
 
 The joint model (`B,I,T`) improves semantic captioning metrics over the text-only control (`B,T`), including BLEU-3, BLEU-4, METEOR, ROUGE, CIDEr, SPICE, CLIP-S, and RefCLIP-S. The image stream provides additional visual grounding for EEG-generated descriptions.
 
-## Appendix Qualitative Results
+## More Qualitative Results
 
 ### Sub-08 Image Reconstruction
 
@@ -182,11 +182,13 @@ EMDiT/
 - **Pretrained models:** download [CLIP ViT-H/14](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K), [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo), [IP-Adapter](https://huggingface.co/h94/IP-Adapter), and [Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct), then place them under `model/`.
 - **Initial-latent predictor:** `train_images.npy` is a numeric array with shape `(N, H, W, 3)` aligned with the training EEG conditions. The predictor is fitted only on training data.
 
-## Step-by-step Reproduction Commands
+## Reproduction Steps
 
-Every command below is intended to be run from the repository root. Paths can be overridden with the corresponding environment variables.
+Run all commands from the repository root. Paths can be overridden with the corresponding environment variables.
 
-### Step 1 · Train Stage I ATM-S encoders
+### Stage I · Image-Text-Aligned EEG Representations
+
+#### Step 1 · Train the image-side projection and subject-specific ATM-S encoders
 
 ```bash
 conda activate mm_dit
@@ -199,7 +201,7 @@ bash scripts/stage1_atm-s.sh
 
 Outputs are saved under `outputs/EMDiT/models/encoder/sub-XX/`.
 
-### Step 2 · Extract Stage I EEG features
+#### Step 2 · Extract train and test EEG features
 
 ```bash
 bash scripts/stage1_feature_extraction.sh
@@ -207,7 +209,9 @@ bash scripts/stage1_feature_extraction.sh
 
 Outputs are saved under `dataset/emb/EMDiT/sub-XX/` as `eeg_features_sub-XX_train.pt` and `eeg_features_sub-XX_test.pt`.
 
-### Step 3 · Train the Stage II multi-stream MM-DiT
+### Stage II · Mask-Conditioned Multimodal Diffusion
+
+#### Step 3 · Train the multi-stream MM-DiT
 
 ```bash
 bash scripts/stage2_mm_dit_training.sh
@@ -215,7 +219,7 @@ bash scripts/stage2_mm_dit_training.sh
 
 The best checkpoint is saved to `outputs/13_32/best.pt`.
 
-### Step 4 · Generate Stage II image and text embeddings
+#### Step 4 · Generate image and text embeddings
 
 ```bash
 bash scripts/stage2_reference.sh
@@ -234,7 +238,9 @@ For another subject:
 SUBJECT_ID=0 SUBJECT_TAG=sub-01 bash scripts/stage2_reference.sh
 ```
 
-### Step 5 · Train the initial-latent predictor
+### Stage III · Multimodal Output Decoding
+
+#### Step 5 · Train the initial-latent predictor
 
 ```bash
 bash scripts/stage3_initial_latent_training.sh
@@ -246,7 +252,7 @@ The Ridge model and EEG normalization statistics are saved under:
 stage3_reconstruction/initial_latent_prediction/runs/sdxl_turbo_sub-08/model/
 ```
 
-### Step 6 · Predict initial latents
+#### Step 6 · Predict initial latents
 
 ```bash
 bash scripts/stage3_initial_latent_reference.sh
@@ -258,7 +264,7 @@ The predicted latent file is saved to:
 stage3_reconstruction/initial_latent_prediction/runs/sdxl_turbo_sub-08/predictions_test/predicted_sdxl_turbo_latents.npy
 ```
 
-### Step 7 · Generate and evaluate reconstructed images
+#### Step 7 · Generate and evaluate reconstructed images
 
 ```bash
 bash scripts/stage3_reconstruction.sh
@@ -272,7 +278,7 @@ To run without the predicted initial latent:
 RECONSTRUCTION_MODE=ip_adapter bash scripts/stage3_reconstruction.sh
 ```
 
-### Step 8 · Train the captioning soft-prefix adapter
+#### Step 8 · Train the captioning soft-prefix adapter
 
 ```bash
 conda activate mm_dit_textdecoder
@@ -285,7 +291,7 @@ bash scripts/stage3_adapter_training.sh
 
 The best adapter checkpoint is saved to `outputs/text_decoder/best.pt`.
 
-### Step 9 · Decode and evaluate EEG captions
+#### Step 9 · Decode and evaluate EEG captions
 
 ```bash
 bash scripts/stage3_captioning.sh
@@ -293,19 +299,11 @@ bash scripts/stage3_captioning.sh
 
 Predictions are written to `outputs/captioning/predictions.jsonl`, and the ten captioning metrics are written to `outputs/captioning/caption_metrics_umbrae10.json`. METEOR and SPICE require a Java runtime.
 
-### Step 10 · Run the unit tests
+To verify the captioning utilities:
 
 ```bash
 python -m unittest discover -s stage3_captioning/tests -v
 ```
-
-## Output Format
-
-- Stage I checkpoints: `best.pth` and `image_projector.pth` inside each subject directory.
-- Stage II checkpoints: `best.pt` and `last.pt`, using the `mm_dit_prior_multisubject_v1` format.
-- Stage II embeddings: PyTorch tensors with shape `[N, 1024]`.
-- Reconstruction outputs: generated images organized by class index, plus CSV/JSON metric files and round summaries.
-- Captioning outputs: JSONL prediction records and a JSON file containing BLEU-1–4, METEOR, ROUGE, CIDEr, SPICE, CLIP-S, and RefCLIP-S.
 
 ## Citation
 
@@ -320,6 +318,6 @@ python -m unittest discover -s stage3_captioning/tests -v
 
 ## Acknowledgements
 
-We thank the authors and maintainers of the public datasets, pretrained models, and open-source projects that made this work possible, especially the THINGS-EEG and THINGS-MEG teams for releasing their datasets and experimental resources. We also gratefully acknowledge the developers of the open-source models and tools used in this work.
+We thank the THINGS-EEG and THINGS-MEG teams for releasing their datasets and experimental resources, and all authors and maintainers of the open-source models and tools used in this work.
 
 This repository is an independent research implementation prepared by the EMDiT authors. Any errors or omissions are our own.
