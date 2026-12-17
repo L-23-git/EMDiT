@@ -40,7 +40,7 @@ EMDiT is a unified conditional-generation framework for **EEG image reconstructi
   <img src="assets/figure2.png" alt="Overview of EMDiT" width="96%">
 </p>
 
-<p align="center"><b>Figure 2.</b> Overview of EMDiT. Stage I learns an image-text-aligned EEG representation; Stage II models EEG, image, and text streams with a multi-stream MM-DiT; Stage III decodes generated features into images and captions.</p>
+<p align="center"><b>EMDiT framework overview.</b> Stage I learns an image-text-aligned EEG representation; Stage II models EEG, image, and text streams with a multi-stream MM-DiT; Stage III decodes generated features into images and captions.</p>
 
 EMDiT consists of three stages:
 
@@ -50,15 +50,15 @@ EMDiT consists of three stages:
 
 ## Main Results
 
-### Main Table 1 · EEG Image Reconstruction and MEG Generalization
+### Image Reconstruction and MEG Generalization
 
 <p align="center">
   <a href="assets/table_reconstruction.png">
-    <img src="assets/table_reconstruction.png" alt="Main table of EEG image reconstruction and MEG generalization results" width="98%">
+    <img src="assets/table_reconstruction.png" alt="EEG image reconstruction and MEG generalization results" width="98%">
   </a>
 </p>
 
-<p align="center"><b>Main Table 1.</b> Image reconstruction on THINGS-EEG (subject <code>sub-08</code>) and THINGS-MEG (four-subject average). Bold marks the best result and underlined values mark the second-best result.</p>
+<p align="center"><b>EEG image reconstruction and MEG generalization results.</b> Image reconstruction on THINGS-EEG (subject <code>sub-08</code>) and THINGS-MEG (four-subject average). Bold marks the best result and underlined values mark the second-best result.</p>
 
 EMDiT jointly modeling EEG, image, and text (`B,I,T`) improves high-level reconstruction over the image-only control (`B,I`) on both datasets. On THINGS-EEG, it obtains the strongest overall performance on Inception, CLIP, EffNet-B, and SwAV while remaining competitive on pixel-level metrics.
 
@@ -66,17 +66,17 @@ EMDiT jointly modeling EEG, image, and text (`B,I,T`) improves high-level recons
   <img src="assets/figure3.jpg" alt="Qualitative EEG image reconstruction comparison" width="96%">
 </p>
 
-<p align="center"><b>Figure 3.</b> Qualitative EEG image reconstruction comparison on THINGS-EEG (subject <code>sub-08</code>).</p>
+<p align="center"><b>Qualitative EEG image reconstruction comparison.</b> Representative results on THINGS-EEG (subject <code>sub-08</code>).</p>
 
-### Main Table 2 · EEG Captioning on THINGS-EEG
+### EEG Captioning on THINGS-EEG
 
 <p align="center">
   <a href="assets/table_captioning.png">
-    <img src="assets/table_captioning.png" alt="Main table of EEG captioning results on THINGS-EEG" width="98%">
+    <img src="assets/table_captioning.png" alt="EEG captioning results on THINGS-EEG" width="98%">
   </a>
 </p>
 
-<p align="center"><b>Main Table 2.</b> EEG captioning results on THINGS-EEG (subject <code>sub-08</code>). Non-EEG references are shown for context and are not included in the best/second-best marking.</p>
+<p align="center"><b>EEG captioning results on THINGS-EEG.</b> Results on subject <code>sub-08</code>. Non-EEG references are shown for context and are not included in the best/second-best marking.</p>
 
 The joint model (`B,I,T`) improves semantic captioning metrics over the text-only control (`B,T`), including BLEU-3, BLEU-4, METEOR, ROUGE, CIDEr, SPICE, CLIP-S, and RefCLIP-S. The image stream provides additional visual grounding for EEG-generated descriptions.
 
@@ -88,7 +88,7 @@ The joint model (`B,I,T`) improves semantic captioning metrics over the text-onl
   <img src="assets/supp_recon_sub-08.jpg" alt="Additional qualitative reconstruction results for sub-08" width="94%">
 </p>
 
-<p align="center"><b>Appendix Figure S9.</b> Best, median, and worst EEG image reconstruction cases for subject <code>sub-08</code>.</p>
+<p align="center"><b>Additional image reconstruction cases for sub-08.</b> Best, median, and worst EEG image reconstruction results.</p>
 
 ### Sub-08 EEG Captioning
 
@@ -96,20 +96,19 @@ The joint model (`B,I,T`) improves semantic captioning metrics over the text-onl
   <img src="assets/supp_caption_sub-08.png" alt="Additional qualitative captioning results for sub-08" width="96%">
 </p>
 
-<p align="center"><b>Appendix Figure S19.</b> Best, median, and worst EEG captioning cases for subject <code>sub-08</code>.</p>
+<p align="center"><b>Additional EEG captioning cases for sub-08.</b> Best, median, and worst EEG captioning results.</p>
 
 ## Repository Structure
 
 ```text
 EMDiT/
-├── assets/                         # Figures and rendered main tables used in this README
+├── assets/                         # Paper figures and rendered result tables used in this README
 ├── scripts/                        # End-to-end launch scripts for all three stages
 ├── stage1_atm-s/                   # Stage I: alignment space and subject-specific ATM EEG encoders
 ├── stage2_mm_dit/                  # Stage II: multi-stream mask-conditioned MM-DiT
 ├── stage3_captioning/              # Stage III: Qwen soft-prefix adapter, decoding, and metrics
 ├── stage3_reconstruction/          # Stage III: latent predictor, SDXL-Turbo/IP-Adapter, metrics
-├── environment.yml                 # Main reference environment
-└── stage3_captioning/captioning.yml
+└── environment.yml                 # Main reference environment
 ```
 
 ## Installation
@@ -321,11 +320,6 @@ python -m unittest discover -s stage3_captioning/tests -v
 
 ## Acknowledgements
 
-This implementation builds on:
+We thank the authors and maintainers of the public datasets, pretrained models, and open-source projects that made this work possible. In particular, we acknowledge the THINGS-EEG and THINGS-MEG teams for releasing their datasets and experimental resources, and the authors of ATM for providing the EEG encoder foundation on which Stage I is built. We also acknowledge the developers of [CLIP](https://github.com/openai/CLIP) / [OpenCLIP](https://github.com/mlfoundations/open_clip), [DiT](https://github.com/facebookresearch/DiT), [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo), [IP-Adapter](https://github.com/tencent-ailab/IP-Adapter), and [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct), as well as the authors of UMBRAE for the caption evaluation protocol used in our experiments.
 
-- [ATM: Visual Decoding and Reconstruction via EEG Embeddings with Guided Diffusion](https://github.com/dongyangli-del/EEG_Image_decode)
-- [OpenAI CLIP](https://github.com/openai/CLIP) and [OpenCLIP](https://github.com/mlfoundations/open_clip)
-- [DiT](https://github.com/facebookresearch/DiT)
-- [SDXL-Turbo](https://huggingface.co/stabilityai/sdxl-turbo) and [IP-Adapter](https://github.com/tencent-ailab/IP-Adapter)
-- [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)
-- UMBRAE caption evaluation protocol (Xia et al., ECCV 2024)
+This repository is an independent research implementation prepared by the EMDiT authors. Any errors or omissions are our own.
